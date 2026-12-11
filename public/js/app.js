@@ -4710,8 +4710,10 @@ function renderLogistikModalData(data) {
     const totalItemVal = kpi.total_item !== undefined ? kpi.total_item : (kpi.total_order || 0);
     const itemMemenuhiVal = kpi.item_memenuhi !== undefined ? kpi.item_memenuhi : (kpi.order_terpenuhi || 0);
     const itemBelumVal = kpi.item_belum !== undefined ? kpi.item_belum : (kpi.order_belum_terpenuhi || 0);
-    const pctVal = totalItemVal > 0
-        ? Number(((itemMemenuhiVal / totalItemVal) * 100).toFixed(2))
+    const totalQtyOrderVal = Number(kpi.total_jumlah || 0);
+    const totalQtyDnVal = Number(kpi.total_jumlah_dn || 0);
+    const pctVal = totalQtyOrderVal > 0
+        ? Number(((totalQtyDnVal / totalQtyOrderVal) * 100).toFixed(2))
         : (kpi.persentase_selesai || 0);
 
     if (elTotalOrder) elTotalOrder.textContent = Number(totalItemVal).toLocaleString('id-ID');
@@ -4719,8 +4721,8 @@ function renderLogistikModalData(data) {
     if (elTerpenuhi) elTerpenuhi.textContent = Number(itemMemenuhiVal).toLocaleString('id-ID');
     if (elBelum) elBelum.textContent = Number(itemBelumVal).toLocaleString('id-ID');
     if (elPercent) elPercent.textContent = `${pctVal}%`;
-    if (elTotalQty) elTotalQty.textContent = Number(kpi.total_jumlah || 0).toLocaleString('id-ID');
-    if (elTotalDn) elTotalDn.textContent = Number(kpi.total_jumlah_dn || 0).toLocaleString('id-ID');
+    if (elTotalQty) elTotalQty.textContent = totalQtyOrderVal.toLocaleString('id-ID');
+    if (elTotalDn) elTotalDn.textContent = totalQtyDnVal.toLocaleString('id-ID');
 
     // 2. Info Waktu Sinkronisasi
     const syncTimeEl = document.getElementById('logistikLastSyncTime');

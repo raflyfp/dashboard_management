@@ -379,13 +379,18 @@ class LogistikService {
             ? Number(((itemMemenuhi / totalItem) * 100).toFixed(2))
             : (ringkasanKpi.persentase_selesai ?? persentaseOrder);
 
-        // KPI terpadu (Persentase utama berdasarkan Rincian Item Barang yang sudah terpenuhi)
+        // KPI terpadu (Persentase utama berdasarkan Total Qty Kirim / Total Qty Order)
+        const persentaseQty = totalJumlah > 0
+            ? Number(((totalJumlahDn / totalJumlah) * 100).toFixed(2))
+            : (totalJumlahDn > 0 ? 100 : 0);
+
         const kpi = {
             total_order: ringkasanKpi.total_order ?? totalOrder,
             order_terpenuhi: ringkasanKpi.order_terpenuhi ?? orderTerpenuhi,
             order_belum_terpenuhi: ringkasanKpi.order_belum_terpenuhi ?? orderBelum,
             persentase_order: ringkasanKpi.persentase_selesai ?? persentaseOrder,
-            persentase_selesai: persentaseItem,
+            persentase_selesai: persentaseQty,
+            persentase_qty: persentaseQty,
             persentase_item: persentaseItem,
             total_item: totalItem,
             item_memenuhi: itemMemenuhi,
@@ -500,7 +505,8 @@ class LogistikService {
             const emptyKpi = {
                 total_item: 0, item_memenuhi: 0, item_belum: 0,
                 total_order: 0, order_terpenuhi: 0, order_belum_terpenuhi: 0,
-                persentase_selesai: 0, persentase_order: 0
+                persentase_selesai: 0, persentase_order: 0, persentase_qty: 0,
+                total_jumlah: 0, total_jumlah_dn: 0
             };
 
             const todayData = resToday.status === 'fulfilled' && resToday.value?.kpi
@@ -530,6 +536,9 @@ class LogistikService {
                     order_belum_terpenuhi: monthData.order_belum_terpenuhi,
                     persentase_selesai: monthData.persentase_selesai,
                     persentase_order: monthData.persentase_order,
+                    persentase_qty: monthData.persentase_qty,
+                    total_jumlah: monthData.total_jumlah,
+                    total_jumlah_dn: monthData.total_jumlah_dn,
                 },
                 today: todayData,
                 month: monthData,
